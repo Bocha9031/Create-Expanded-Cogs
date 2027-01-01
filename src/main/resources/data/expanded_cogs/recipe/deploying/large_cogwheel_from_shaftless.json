@@ -1,0 +1,12 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {"item": "expanded_cogs:large_shaftless_cogwheel"},
+    {"item": "create:shaft"}
+  ],
+  "results": [
+    {
+      "id": "create:large_cogwheel"
+    }
+  ]
+}

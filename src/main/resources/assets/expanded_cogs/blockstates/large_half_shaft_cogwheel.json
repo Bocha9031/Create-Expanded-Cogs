@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x,positive=true": {"model": "expanded_cogs:block/large_half_shaft_cogwheel", "x": 90, "y": 90},
+    "axis=x,positive=false": {"model": "expanded_cogs:block/large_half_shaft_cogwheel", "x": 90, "y": 270},
+    "axis=y,positive=true": {"model": "expanded_cogs:block/large_half_shaft_cogwheel"},
+    "axis=y,positive=false": {"model": "expanded_cogs:block/large_half_shaft_cogwheel", "x": 180},
+    "axis=z,positive=true": {"model": "expanded_cogs:block/large_half_shaft_cogwheel", "x": 90, "y": 180},
+    "axis=z,positive=false": {"model": "expanded_cogs:block/large_half_shaft_cogwheel", "x": 90}
+  }
+}

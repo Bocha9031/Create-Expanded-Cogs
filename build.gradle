@@ -1,0 +1,82 @@
+plugins {
+    id 'eclipse'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+base.archivesName = "expanded_cogs-1.21.1"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    // Mods from CurseForge, as curse.maven:<name>-<project id>:<file id>
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+}
+
+neoForge {
+    version = "21.1.267"
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        expanded_cogs {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+tasks.named('jar') {
+    from 'LICENSE'
+}
+
+// Fills in the version
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def properties = [mod_version: mod_version]
+    inputs.properties properties
+    expand properties
+    from 'src/main/templates'
+    into layout.buildDirectory.dir('generated/modMetadata')
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+configurations {
+    createMod
+}
+
+// Flywheel, Ponder and Registrate ship inside Create's jar
+def createLibs = tasks.register('createLibs', Sync) {
+    from(zipTree(configurations.createMod.elements.map { it.first() })) {
+        include 'META-INF/jarjar/*.jar'
+        eachFile { path = name }
+    }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('createLibs')
+}
+neoForge.ideSyncTask createLibs
+
+dependencies {
+    createMod 'curse.maven:create-328085:7963363' // 6.0.10
+    compileOnly files(configurations.createMod, fileTree(layout.buildDirectory.dir('createLibs')) { builtBy createLibs })
+    // Optional: cogwheels' icons in its tooltip
+    compileOnly 'curse.maven:jade-324717:8591319' // 15.10.6
+}

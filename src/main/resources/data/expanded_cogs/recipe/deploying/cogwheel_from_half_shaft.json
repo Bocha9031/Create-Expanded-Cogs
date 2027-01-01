@@ -1,0 +1,13 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {"item": "expanded_cogs:half_shaft_cogwheel"},
+    {"item": "create:shaft"}
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "id": "create:cogwheel"
+    }
+  ]
+}

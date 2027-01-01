@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.bocha.expandedcogs.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BracketedBlockEntityBehaviourAccessor",
+    "CogwheelBlockItemMixin",
+    "KineticBlockEntityMixin"
+  ],
+  "client": [
+    "BracketedKineticBlockEntityRendererMixin",
+    "ClientLevelMixin",
+    "EncasedCogRendererMixin",
+    "EncasedCogVisualMixin",
+    "KineticBlockEntityClientMixin",
+    "SingleAxisRotatingVisualMixin",
+    "TerrainParticleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

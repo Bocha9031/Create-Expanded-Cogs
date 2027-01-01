@@ -1,0 +1,8 @@
+{
+  "itemGroup.expanded_cogs": "Create: Expanded Cogs",
+  "block.expanded_cogs.half_shaft_cogwheel": "Half Shaft Cogwheel",
+  "block.expanded_cogs.large_half_shaft_cogwheel": "Large Half Shaft Cogwheel",
+  "block.expanded_cogs.shaftless_cogwheel": "Shaftless Cogwheel",
+  "block.expanded_cogs.large_shaftless_cogwheel": "Large Shaftless Cogwheel",
+  "expanded_cogs.cogwheel.tooltip.summary": "_Shafts_ can be added by clicking on an _empty side_ with one, and removed by _shift clicking_ with a _Wrench_. The _material_ can be changed by using any _plank_ or _ingot_ on it."
+}

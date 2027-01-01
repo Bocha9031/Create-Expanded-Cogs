@@ -1,0 +1,15 @@
+{
+  "parent": "create:block/large_wheels",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "minecraft:block/stripped_spruce_log"
+  },
+  "children": {
+    "wheel": {
+      "parent": "create:block/large_cogwheel_shaftless"
+    },
+    "shaft": {
+      "parent": "expanded_cogs:block/half_shaft"
+    }
+  }
+}

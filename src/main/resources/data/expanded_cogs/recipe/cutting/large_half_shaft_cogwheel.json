@@ -1,0 +1,12 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {"item": "create:large_cogwheel"}
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "expanded_cogs:large_half_shaft_cogwheel"
+    }
+  ]
+}
