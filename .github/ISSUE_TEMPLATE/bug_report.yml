@@ -9,10 +9,11 @@ body:
     validations:
       required: true
 
-  - type: upload
+  - type: textarea
     id: screenshots
     attributes:
       label: Screenshots
+      description: Paste or drag them in here.
 
   - type: upload
     id: log
