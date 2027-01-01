@@ -6,7 +6,7 @@ body:
     id: description
     attributes:
       label: Bug Description
-      placeholder: Describe the bug, how it differs from what you expected, and any other useful information
+      placeholder: Describe the bug, how it differs from what you expected, and any other useful information.
     validations:
       required: true
 
