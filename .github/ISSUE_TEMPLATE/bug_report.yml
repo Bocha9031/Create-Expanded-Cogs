@@ -5,7 +5,8 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: Describe the bug, how it differs from what you expected, and any other useful information
+      label: Bug Description
+      placeholder: Describe the bug, how it differs from what you expected, and any other useful information
     validations:
       required: true
 
@@ -13,7 +14,7 @@ body:
     id: screenshots
     attributes:
       label: Screenshots
-      description: Paste or drag them in here.
+      placeholder: Paste or drag them in here.
 
   - type: upload
     id: log
