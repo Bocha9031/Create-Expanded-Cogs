@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a crash or bug in Expanded Cogs
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug, how it differs from what you expected, and any other useful information
+    validations:
+      required: true
+
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Screenshots
+
+  - type: upload
+    id: log
+    attributes:
+      label: Crash report or log
+      description: For a crash, attach the newest file in your crash-reports folder. Otherwise attach logs/latest.log.
+
+  - type: input
+    id: filename
+    attributes:
+      label: EXACT mod filename
+      description: Copy it from your mods folder.
+      placeholder: expanded_cogs-1.21.1-1.0.0.jar
+    validations:
+      required: true
+
+  - type: input
+    id: loader
+    attributes:
+      label: Modloader version
+      placeholder: neoforge-21.1.268
+
+  - type: input
+    id: create
+    attributes:
+      label: Create version
+      placeholder: create-1.21.1-6.0.10.jar

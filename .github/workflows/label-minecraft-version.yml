@@ -1,0 +1,50 @@
+name: Label Minecraft version
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apply the label that matches the Minecraft version in the mod filename
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.issue.body }}
+          VERSIONS: 1.21.1 1.20.1
+        run: |
+          # The form saves the answer on the first line under this heading
+          filename=$(printf '%s\n' "$BODY" | tr -d '\r' | awk '
+            /^### / { found = ($0 == "### EXACT mod filename"); next }
+            found && NF && !done { print; done = 1 }')
+
+          picked=
+          for version in $VERSIONS; do
+            case "$filename" in
+              *"-$version-"*) picked=$version ;;
+            esac
+          done
+          if [ -z "$picked" ]; then
+            echo "No Minecraft version in the filename, nothing to label"
+            exit 0
+          fi
+
+          for version in $VERSIONS; do
+            case "$version" in
+              1.21.1) color=1d76db ;;
+              *) color=8fce9b ;;
+            esac
+            # Makes the label the first time, does nothing if it already exists
+            gh label create "$version" --color "$color" --description "Minecraft $version" 2>/dev/null || true
+            if [ "$version" = "$picked" ]; then
+              gh issue edit "$NUMBER" --add-label "$version"
+            else
+              gh issue edit "$NUMBER" --remove-label "$version"
+            fi
+          done
